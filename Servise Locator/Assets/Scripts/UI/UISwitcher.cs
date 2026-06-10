@@ -1,16 +1,24 @@
-public class UISwitcher
+using Zenject;
+
+public class UISwitcher : IInitializable
 {
     private readonly MainController mainController;
     private readonly PanelController panelController;
     private IUIState currentState;
 
-    public UISwitcher(MainView mainView, PanelView panelView)
+    public UISwitcher(MainController mainController, PanelController panelController)
     {
-        mainController = new MainController(mainView);
-        panelController = new PanelController(panelView);
+        this.mainController = mainController;
+        this.panelController = panelController;
+    }
 
-        mainController.SetOpenCallback(SwitchToPanel);
-        panelController.SetCloseCallback(SwitchToMain);
+    public void Initialize()
+    {
+        // Устанавливаем колбэки, чтобы контроллеры не знали о UISwitcher
+        mainController.SetOpenCallback(() => SwitchToPanel());
+        panelController.SetCloseCallback(() => SwitchToMain());
+
+        SwitchToMain();
     }
 
     public void SwitchToMain()

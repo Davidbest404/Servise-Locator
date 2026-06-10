@@ -1,11 +1,10 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System;
+using Zenject;
 
 public class MainController : IUIState
 {
     private readonly MainView view;
-    private Action onOpenPanel;
+    private Action onOpenPanel;  // גלוסעמ ןנÿלמדמ גûחמגא UISwitcher
 
     public MainController(MainView view)
     {
@@ -19,18 +18,13 @@ public class MainController : IUIState
 
     public void Enter()
     {
-        view.SubscribeOpenButton(OnOpenButtonClicked);
+        view.SubscribeOpenButton(() => onOpenPanel?.Invoke());
         view.gameObject.SetActive(true);
     }
 
     public void Exit()
     {
-        view.UnsubscribeOpenButton(OnOpenButtonClicked);
+        view.UnsubscribeOpenButton(() => onOpenPanel?.Invoke());
         view.gameObject.SetActive(false);
-    }
-
-    private void OnOpenButtonClicked()
-    {
-        onOpenPanel?.Invoke();
     }
 }

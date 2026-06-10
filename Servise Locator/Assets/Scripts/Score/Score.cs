@@ -1,13 +1,20 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System;
+using Zenject;
 
 public class Score : MonoBehaviour
 {
-    [SerializeField] private UnityEngine.UI.Text scoreText; // полное имя
+    [SerializeField] private UnityEngine.UI.Text scoreText;
     [SerializeField] private Button collectButton;
 
+    private ISaver saver;
     private int currentScore = 0;
+
+    [Inject]
+    public void Construct(ISaver saver)
+    {
+        this.saver = saver;
+    }
 
     private void Awake()
     {
@@ -17,6 +24,7 @@ public class Score : MonoBehaviour
 
     private void Start()
     {
+        LoadScore();
         UpdateScoreDisplay();
     }
 
@@ -34,16 +42,13 @@ public class Score : MonoBehaviour
 
     public void SaveScore()
     {
-        var saver = ServiceLocator.Instance.GetService<ISaver>();
         saver.SaveScore(currentScore.ToString());
     }
 
-    public void LoadScore(string value)
+    public void LoadScore()
     {
-        if (int.TryParse(value, out int score))
-        {
+        string savedScore = saver.LoadScore();
+        if (int.TryParse(savedScore, out int score))
             currentScore = score;
-            UpdateScoreDisplay();
-        }
     }
 }
