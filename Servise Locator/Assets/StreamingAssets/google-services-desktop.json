@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "654385231863",
+    "firebase_url": "https://servise-locator-default-rtdb.firebaseio.com",
+    "project_id": "servise-locator",
+    "storage_bucket": "servise-locator.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:654385231863:android:fec68c720e628df0b160f2",
+        "android_client_info": {
+          "package_name": "com.meanscode.Servise_Locator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1NlrqB4bk8bOLYx1SHJyE1xMrLPGvn-E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
